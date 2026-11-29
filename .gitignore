@@ -1,0 +1,15 @@
+# Secrets — never commit
+.keys/
+**/.keys/
+.env
+.env.*
+*.key
+*.pem
+
+# Dependencies
+node_modules/
+
+# Foundry build artifacts
+out/
+cache/
+broadcast/

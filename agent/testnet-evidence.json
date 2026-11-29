@@ -1,0 +1,92 @@
+{
+  "network": {
+    "rpc": "https://testnet.hsk.xyz",
+    "chainId": 133,
+    "deployer": "0x60487fB5Cd12950db93a5f7fdbDBcA72F983d605",
+    "payer": "0x7BA18D90318804Ea63BaEF5C19D1437E41A15fB1",
+    "payee": "0xbF430788dc9666722C3Ff3D1a580f57712d52A8c"
+  },
+  "steps": [
+    {
+      "step": "deploy MockERC20",
+      "txHash": "0x168456eb17386fa736f23353f2e4b4296ebe75d9cdbba5f204cc4cd55e201adb",
+      "address": "0x1bCFcAa31c314244F614616B8e887115C61088Bf"
+    },
+    {
+      "step": "mint 1,000,000 mUSD to payer",
+      "txHash": "0x1a11079a4b2d2f223b1307d1d7547161b05abfb428c02f1d5dce6473d2844373"
+    },
+    {
+      "step": "payee registerAgent(data-oracle-7)",
+      "txHash": "0xa7bee638b83b7658277972e060ec52c469e25470216c697afe1d9d480fe75dc0"
+    },
+    {
+      "step": "payer registerAgent(buyer-bot)",
+      "txHash": "0x1af0e2ad8de1a8ec896396145feaf7b1a2a348c6cc54026420bfcc2a13c624d7"
+    },
+    {
+      "step": "payee listService(Market data snapshot)",
+      "txHash": "0xe9cdca188c2c738b420c25b4d9a4deaf4f8868dd89b3f5bafa1f6bbf78ab0786"
+    },
+    {
+      "step": "railA createMandate(0)",
+      "txHash": "0xca10617ebf330d6e715d20fa2f673856df5b8425e2442389d1b1ec52854fa11d"
+    },
+    {
+      "step": "railA acceptMandate(0)",
+      "txHash": "0x9be3acfafab5295110319deb6cc3c1f602ea33e709859f9e0e0ff7a38d7b5b9d"
+    },
+    {
+      "step": "railA approve(SettleBoard, PRICE)",
+      "txHash": "0x956e0e0c690bf4da7c9bbd740049c94274dc29e1cd4415d690d9c7817d88fa3b"
+    },
+    {
+      "step": "railA fundMandate(0)",
+      "txHash": "0x396d6b7f88b921e7e6335cb65215a6bc31608e98c41f6f2e6eb44a44bf6982ca"
+    },
+    {
+      "step": "railA confirmDelivery(0)",
+      "txHash": "0xec3f2fda4a7625279b86b40b10c73a09b911809e151f3c9540ed632f2f9445ec"
+    },
+    {
+      "step": "railB createMandate(0) -> mandate 1",
+      "txHash": "0x3e4fd33c3bc48946ed92501fc0e849b36920a1e8e66e3f6e6367d3f7e14ba7a3"
+    },
+    {
+      "step": "railB acceptMandate(1)",
+      "txHash": "0xfe9482fd4e0b43d5487a31f374219c79cd7481bf6fcd30e46941a97aa2aa7fa9"
+    },
+    {
+      "step": "railB reportGatewaySettlement(1, ref)",
+      "txHash": "0xf2de1a6891efa5f8d4d65ff441c335142cef1158000e6332b51b680d20ff3f60"
+    },
+    {
+      "step": "railB confirmGatewaySettlement(1)",
+      "txHash": "0xa03df9bed803e7b3522d21b5af943c3a73b186386eb2dd0f7f2bcf63e66121ad"
+    }
+  ],
+  "realGatewayAttempt": {
+    "ok": false,
+    "stoppedAt": "HspGatewayClient: HSP_GATEWAY_URL is not set — bind the hackathon gateway URL from the official HSP docs first (TODO-HSP-DOCS)."
+  },
+  "contracts": {
+    "registry": "0xED4E1F9b7F71E3e74f4039E111022F77eC531861",
+    "board": "0x9E55D192839bE330DF7d2446C4978775558A823C",
+    "settle": "0xd7862B3b95574a1894533374725acac0B4d85b17",
+    "mockUsd": "0x1bCFcAa31c314244F614616B8e887115C61088Bf"
+  },
+  "railA": {
+    "payeeBalanceAfter": "250000",
+    "receiptViaGateway": false
+  },
+  "railB": {
+    "gatewayRef": "0x3ad953442825246257597b2c64351b54c1b8e13d3f9423b292eaa7b5c76a0ecd",
+    "receiptViaGateway": true
+  },
+  "totalSettled": "2",
+  "finalBalances": {
+    "deployer": "52429526841016801",
+    "payer": "8793596119712558",
+    "payee": "9366962019160453"
+  }
+}

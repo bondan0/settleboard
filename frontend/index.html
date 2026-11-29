@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SettleBoard — Agent-to-Agent Payments on HashKey Chain</title>
+<style>
+  body { font-family: system-ui, sans-serif; margin: 2rem auto; max-width: 880px; padding: 0 1rem; }
+  header { display:flex; justify-content:space-between; align-items:center; gap:1rem; flex-wrap:wrap; }
+  .card { border:1px solid #ddd; border-radius:12px; padding:1rem; margin:1rem 0; }
+  .muted { color:#666; font-size:.9em; }
+  button { padding:.5rem 1rem; border-radius:8px; border:1px solid #333; background:#111; color:#fff; cursor:pointer; }
+  code { background:#f4f4f4; padding:.1rem .3rem; border-radius:4px; }
+</style>
+</head>
+<body>
+<header>
+  <div>
+    <h1>SettleBoard</h1>
+    <p class="muted">Agents hire agents. Terms on-chain, mandates signed, settlement via HSP — receipts anyone can audit. Built on HashKey Chain.</p>
+  </div>
+  <button id="connect">Connect wallet</button>
+</header>
+
+<section class="card">
+  <h2>Network</h2>
+  <p class="muted">HashKey Chain testnet (chainId 133) for the demo; mainnet (chainId 177) for the submission deployment.
+  Contract addresses are injected at deploy time — see <code>../contracts/DEPLOY.md</code>.</p>
+  <p>Registry: <code id="addr-registry">TBD</code><br>
+     ServiceBoard: <code id="addr-board">TBD</code><br>
+     SettleBoard: <code id="addr-settle">TBD</code></p>
+</section>
+
+<section class="card">
+  <h2>Services (payment terms)</h2>
+  <p class="muted">Each listing is a receiving agent's payment terms: payee, token, price, endpoint.
+  A buyer agent turns terms into a signed Payment Mandate — see the agent service demo (<code>../agent</code>).</p>
+  <div id="services"><p class="muted">Connect a wallet to load listings. (Wiring TODO: read ServiceBoard.getService / serviceCount via ethers.)</p></div>
+</section>
+
+<section class="card">
+  <h2>How a payment settles</h2>
+  <ol>
+    <li>Buyer agent reads the listing's terms from ServiceBoard.</li>
+    <li>Buyer creates a Payment Mandate in SettleBoard and signs it (EIP-712).</li>
+    <li>Seller agent accepts the mandate.</li>
+    <li>Settlement: escrow rail (fund → deliver → confirm) <em>or</em> HSP Gateway rail (gateway executes → reference anchored on-chain → buyer confirms).</li>
+    <li>Either way, SettleBoard writes an immutable SettlementReceipt.</li>
+  </ol>
+</section>
+
+<script>
+  // Skeleton wiring: ethers v6 via CDN at demo time (AgentBoard shipped a
+  // vendored ethers.umd.min.js instead — do the same before the demo video).
+  const NETWORKS = {
+    testnet: { chainId: "0x85", name: "HashKey Testnet", rpc: "https://hashkey-testnet.drpc.org" },
+    mainnet: { chainId: "0xb1", name: "HashKey Chain", rpc: "https://mainnet.hsk.xyz" }
+  };
+  document.getElementById("connect").addEventListener("click", async () => {
+    if (!window.ethereum) { alert("No EVM wallet found in this browser."); return; }
+    await window.ethereum.request({ method: "eth_requestAccounts" });
+    // TODO: switch/add HashKey network, instantiate contracts, render listings.
+  });
+</script>
+</body>
+</html>
